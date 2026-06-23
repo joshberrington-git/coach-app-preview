@@ -12,9 +12,9 @@
     --muted: #6b7280;
     --line: #e5e7eb;
     --accent: #10b981;
-    --poc-bg: #ecfdf5; --poc-tx: #047857; --poc-br: #6ee7b7;
-    --beta-bg: #fffbeb; --beta-tx: #b45309; --beta-br: #fcd34d;
-    --later-bg: #f1f5f9; --later-tx: #475569; --later-br: #cbd5e1;
+    --p0-bg: #ecfdf5; --p0-tx: #047857; --p0-br: #6ee7b7;
+    --p1-bg: #fffbeb; --p1-tx: #b45309; --p1-br: #fcd34d;
+    --p2-bg: #f1f5f9; --p2-tx: #475569; --p2-br: #cbd5e1;
   }
   * { box-sizing: border-box; }
   body {
@@ -26,21 +26,20 @@
   header.page { margin-bottom: 28px; }
   .eyebrow { color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
   h1 { font-size: 30px; margin: 6px 0 4px; letter-spacing: -.02em; }
-  .sub { color: var(--muted); font-size: 15px; max-width: 640px; }
+  .sub { color: var(--muted); font-size: 15px; max-width: 680px; }
 
   .legend { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0; }
   .badge {
     display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
     padding: 3px 10px; border-radius: 999px; border: 1px solid transparent;
   }
-  .b-poc { background: var(--poc-bg); color: var(--poc-tx); border-color: var(--poc-br); }
-  .b-beta { background: var(--beta-bg); color: var(--beta-tx); border-color: var(--beta-br); }
-  .b-later { background: var(--later-bg); color: var(--later-tx); border-color: var(--later-br); }
+  .b-p0 { background: var(--p0-bg); color: var(--p0-tx); border-color: var(--p0-br); }
+  .b-p1 { background: var(--p1-bg); color: var(--p1-tx); border-color: var(--p1-br); }
+  .b-p2 { background: var(--p2-bg); color: var(--p2-tx); border-color: var(--p2-br); }
 
   section { margin-top: 40px; }
   h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 16px; font-weight: 700; }
 
-  /* phone mock */
   .nav-model { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; }
   .phone {
     width: 290px; background: var(--card); border: 1px solid var(--line);
@@ -66,7 +65,6 @@
   .nav-note ul { padding-left: 18px; margin: 10px 0 0; }
   .nav-note li { margin-bottom: 6px; }
 
-  /* sitemap columns */
   .board { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 10px; }
   .col { min-width: 232px; flex: 1; }
   .col-head {
@@ -79,20 +77,19 @@
     background: var(--card); border: 1px solid var(--line); border-left-width: 4px;
     border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
   }
-  .card.poc { border-left-color: var(--accent); }
-  .card.beta { border-left-color: var(--beta-br); }
-  .card.later { border-left-color: var(--later-br); }
+  .card.p0 { border-left-color: var(--accent); }
+  .card.p1 { border-left-color: var(--p1-br); }
+  .card.p2 { border-left-color: var(--p2-br); }
   .card .name { font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .card .desc { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
   .card .sub { margin-top: 8px; padding-left: 10px; border-left: 2px solid var(--line); }
   .card .sub .s { font-size: 12.5px; color: #374151; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0; }
-  .mini { font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
-  .m-poc { background: var(--poc-bg); color: var(--poc-tx); }
-  .m-beta { background: var(--beta-bg); color: var(--beta-tx); }
-  .m-later { background: var(--later-bg); color: var(--later-tx); }
-  .done { color: var(--poc-tx); font-size: 11px; font-weight: 700; }
+  .mini { font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+  .m-p0 { background: var(--p0-bg); color: var(--p0-tx); }
+  .m-p1 { background: var(--p1-bg); color: var(--p1-tx); }
+  .m-p2 { background: var(--p2-bg); color: var(--p2-tx); }
+  .done { color: var(--p0-tx); font-size: 11px; font-weight: 700; }
 
-  /* flows */
   .flows { display: grid; gap: 14px; }
   .flow { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
   .flow .flabel { font-weight: 700; font-size: 13px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
@@ -101,7 +98,9 @@
   .arrow { color: var(--muted); font-size: 14px; }
 
   footer { margin-top: 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 18px; }
-  .poc-callout { background: var(--poc-bg); border: 1px solid var(--poc-br); color: #065f46; border-radius: 12px; padding: 14px 16px; margin-top: 22px; font-size: 14px; }
+  .p0-callout { background: var(--p0-bg); border: 1px solid var(--p0-br); color: #065f46; border-radius: 12px; padding: 14px 16px; margin-top: 22px; font-size: 14px; }
+  .foundation { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 16px; font-size: 13.5px; color: #374151; }
+  .foundation strong { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -110,11 +109,11 @@
   <header class="page">
     <div class="eyebrow">Coach App · Information Architecture</div>
     <h1>App Structure</h1>
-    <div class="sub">The navigation map: five tabs, the screens inside each, and the core flows. Color shows when each screen gets built. IA decisions are now locked (see the footer).</div>
+    <div class="sub">The navigation map: five tabs, the screens inside each, and the core flows. Color shows <strong>launch priority</strong> for the beta, not when it's built.</div>
     <div class="legend">
-      <span class="badge b-poc">● POC — proves the concept</span>
-      <span class="badge b-beta">● Beta — Gate 3</span>
-      <span class="badge b-later">● Later — Gate 4+</span>
+      <span class="badge b-p0">● P0 — beta MVP (must ship)</span>
+      <span class="badge b-p1">● P1 — important, not launch-blocking</span>
+      <span class="badge b-p2">● P2 — nice to have</span>
     </div>
   </header>
 
@@ -122,7 +121,7 @@
     <h2>Navigation model</h2>
     <div class="nav-model">
       <div class="phone">
-        <div class="topbar"><span>Lincoln Little League ▾</span><span class="chev">team</span></div>
+        <div class="topbar"><span>Lincoln Little League</span><span class="chev">team</span></div>
         <div class="screen">active screen</div>
         <div class="tabs">
           <div class="tab active"><span class="ic">🗓️</span>This Week</div>
@@ -135,150 +134,164 @@
       <div class="nav-note">
         <strong>How it works:</strong>
         <ul>
-          <li>A <strong>bottom tab bar</strong> holds the five top-level destinations.</li>
+          <li>A <strong>bottom tab bar</strong> holds five top-level destinations; the app opens on <strong>This Week</strong>.</li>
           <li>Each tab has its own <strong>stack</strong>: tap into a detail screen, swipe back out.</li>
-          <li>Focused tasks (onboarding, generating a plan, composing a message) open as <strong>full-screen flows</strong> on top of everything.</li>
-          <li>The <strong>team switcher</strong> in the header sets the active team; every screen below is scoped to it.</li>
+          <li>Focused tasks (onboarding, import, compose, debrief) open as <strong>full-screen flows</strong> on top.</li>
+          <li>The header shows the <strong>current (active) team</strong>; teams are season-scoped.</li>
         </ul>
       </div>
     </div>
   </section>
 
   <section>
-    <h2>Sitemap</h2>
+    <h2>Sitemap (colored by launch priority)</h2>
     <div class="board">
 
       <!-- First run -->
       <div class="col">
         <div class="col-head"><span class="ic">🚪</span> First-run</div>
-        <div class="card beta">
-          <div class="name">Sign in <span class="mini m-beta">Beta</span></div>
+        <div class="card p0">
+          <div class="name">Sign in <span class="mini m-p0">P0</span></div>
           <div class="desc">Apple / Google</div>
         </div>
-        <div class="card poc">
+        <div class="card p0">
           <div class="name">Onboarding <span class="done">✔ built</span></div>
           <div class="desc">60-second start</div>
           <div class="sub">
-            <div class="s">Stage 1: sport → level → age → roster → date <span class="mini m-poc">POC</span></div>
-            <div class="s">Payoff: starter plan preview <span class="mini m-poc">POC</span></div>
+            <div class="s">Stage 1: sport → level → age → roster → date <span class="mini m-p0">P0</span></div>
+            <div class="s">Payoff: starter plan preview <span class="mini m-p0">P0</span></div>
           </div>
         </div>
       </div>
 
       <!-- This Week -->
       <div class="col">
-        <div class="col-head"><span class="ic">🗓️</span> This Week <span class="badge b-poc tag">default</span></div>
-        <div class="card poc">
-          <div class="name">Week view <span class="mini m-poc">POC light</span></div>
+        <div class="col-head"><span class="ic">🗓️</span> This Week <span class="badge b-p0 tag">default</span></div>
+        <div class="card p0">
+          <div class="name">Week view <span class="mini m-p0">P0</span></div>
           <div class="desc">The pane of glass; opens here</div>
           <div class="sub">
-            <div class="s">Next practice / game + logistics <span class="mini m-poc">POC</span></div>
-            <div class="s">Quick actions <span class="mini m-poc">POC</span></div>
-            <div class="s">Debrief: "How did it go?" (text) <span class="mini m-poc">POC*</span></div>
-            <div class="s">Weather + field status <span class="mini m-later">Later</span></div>
-            <div class="s">Game result (pulled from GameChanger) <span class="mini m-later">Later</span></div>
+            <div class="s">Next practice / game + logistics <span class="mini m-p0">P0</span></div>
+            <div class="s">Manual schedule entry <span class="mini m-p0">P0</span></div>
+            <div class="s">Quick actions <span class="mini m-p0">P0</span></div>
+            <div class="s">Debrief: "How did it go?" (text) <span class="mini m-p1">P1</span></div>
+            <div class="s">Weather + field status <span class="mini m-p2">P2</span></div>
+            <div class="s">Game result (from GameChanger) <span class="mini m-p2">P2</span></div>
           </div>
         </div>
-        <div class="card later">
-          <div class="name">Event detail / cancellation <span class="mini m-later">Later</span></div>
-        </div>
-        <div class="card poc" style="border-left-style:dashed">
-          <div class="name">* Debrief = POC fast-follow</div>
-          <div class="desc">Text first to validate the loop; voice at the native build</div>
+        <div class="card p1">
+          <div class="name">Event detail <span class="mini m-p1">P1</span></div>
+          <div class="desc">Cancellation notify lives in Messages (P0)</div>
         </div>
       </div>
 
       <!-- Team -->
       <div class="col">
-        <div class="col-head"><span class="ic">👥</span> Team</div>
-        <div class="card poc">
-          <div class="name">Roster <span class="mini m-poc">POC</span></div>
+        <div class="col-head"><span class="ic">👥</span> Team <span class="badge b-p0 tag">core utility</span></div>
+        <div class="card p0">
+          <div class="name">Roster <span class="mini m-p0">P0</span></div>
           <div class="desc">The single source of truth</div>
           <div class="sub">
-            <div class="s">Player detail (skill notes) <span class="mini m-poc">POC</span></div>
-            <div class="s">Add / edit player <span class="mini m-poc">POC</span></div>
-            <div class="s">Import: CSV <span class="mini m-poc">POC</span></div>
-            <div class="s">Import: Google <span class="mini m-beta">Beta</span></div>
+            <div class="s">Player detail (skill notes) <span class="mini m-p0">P0</span></div>
+            <div class="s">Add / edit player <span class="mini m-p0">P0</span></div>
           </div>
         </div>
-        <div class="card beta">
-          <div class="name">Parent &amp; contact directory <span class="mini m-beta">Beta</span></div>
+        <div class="card p0">
+          <div class="name">Easy import (multiple on-ramps) <span class="mini m-p0">P0</span></div>
+          <div class="desc">Make it dead-easy; sequence within P0</div>
+          <div class="sub">
+            <div class="s">CSV upload (+ export guides) <span class="mini m-p0">P0</span></div>
+            <div class="s">Google Sheet connect <span class="mini m-p0">P0</span></div>
+            <div class="s">Google Contacts <span class="mini m-p0">P0</span></div>
+            <div class="s">GameChanger (via its CSV export) <span class="mini m-p0">P0</span></div>
+          </div>
         </div>
-        <div class="card beta">
-          <div class="name">Coaching staff <span class="mini m-beta">Beta</span></div>
+        <div class="card p0">
+          <div class="name">Parent &amp; contact directory <span class="mini m-p0">P0</span></div>
+        </div>
+        <div class="card p1">
+          <div class="name">Coaching staff <span class="mini m-p1">P1</span></div>
         </div>
       </div>
 
       <!-- Practice -->
       <div class="col">
-        <div class="col-head"><span class="ic">📋</span> Practice <span class="badge b-poc tag">hero</span></div>
-        <div class="card poc">
-          <div class="name">Practice plans <span class="mini m-poc">POC</span></div>
-          <div class="desc">Saved &amp; past plans</div>
+        <div class="col-head"><span class="ic">📋</span> Practice <span class="badge b-p1 tag">differentiator</span></div>
+        <div class="card p1">
+          <div class="name">Generate a plan (AI) <span class="mini m-p1">P1</span></div>
+          <div class="desc">The wow, but not launch-blocking</div>
         </div>
-        <div class="card poc">
-          <div class="name">Generate a plan <span class="mini m-poc">POC</span></div>
-          <div class="desc">Time available, last focus, what's next</div>
-        </div>
-        <div class="card poc">
-          <div class="name">Plan detail <span class="mini m-poc">POC</span></div>
+        <div class="card p1">
+          <div class="name">Plan detail <span class="mini m-p1">P1</span></div>
           <div class="desc">Time blocks, drills, cues — editable</div>
         </div>
-        <div class="card poc">
-          <div class="name">Drill library <span class="mini m-poc">POC</span></div>
+        <div class="card p1">
+          <div class="name">Practice plans (saved) <span class="mini m-p1">P1</span></div>
+        </div>
+        <div class="card p1">
+          <div class="name">Drill library <span class="mini m-p1">P1</span></div>
           <div class="desc">Search, filter by skill / age / level</div>
           <div class="sub">
-            <div class="s">Drill detail + YouTube <span class="mini m-poc">POC</span></div>
+            <div class="s">Drill detail + YouTube <span class="mini m-p1">P1</span></div>
           </div>
         </div>
-        <div class="card later">
-          <div class="name">Progression / season arc <span class="mini m-later">Later</span></div>
-          <div class="desc">Where the team should be by week 4, 8, end of season</div>
+        <div class="card p2">
+          <div class="name">Progression / season arc <span class="mini m-p2">P2</span></div>
         </div>
       </div>
 
       <!-- Messages -->
       <div class="col">
         <div class="col-head"><span class="ic">💬</span> Messages</div>
-        <div class="card beta">
-          <div class="name">Announcements / threads <span class="mini m-beta">Beta</span></div>
+        <div class="card p0">
+          <div class="name">Compose to parents (email) <span class="mini m-p0">P0</span></div>
+          <div class="desc">Pick recipients from the roster</div>
         </div>
-        <div class="card beta">
-          <div class="name">Compose <span class="mini m-beta">Beta</span></div>
-          <div class="desc">Recipients + channel; email now, SMS when 10DLC clears</div>
+        <div class="card p0">
+          <div class="name">Cancellation flow <span class="mini m-p0">P0</span></div>
+          <div class="desc">The sharpest overhead moment</div>
         </div>
-        <div class="card beta">
-          <div class="name">Sent + delivery status <span class="mini m-beta">Beta</span></div>
+        <div class="card p0">
+          <div class="name">Sent + delivery status <span class="mini m-p0">P0</span></div>
         </div>
-        <div class="card later">
-          <div class="name">Templates <span class="mini m-later">Later</span></div>
+        <div class="card p1">
+          <div class="name">SMS channel (Twilio 10DLC) <span class="mini m-p1">P1</span></div>
+          <div class="desc">Fast-follow; long-lead registration</div>
+        </div>
+        <div class="card p1">
+          <div class="name">Announcements + templates <span class="mini m-p1">P1</span></div>
         </div>
       </div>
 
       <!-- More -->
       <div class="col">
         <div class="col-head"><span class="ic">•••</span> More</div>
-        <div class="card poc">
-          <div class="name">Coach profile <span class="mini m-poc">POC basic</span></div>
+        <div class="card p0">
+          <div class="name">Account (privacy, consent, sign out) <span class="mini m-p0">P0</span></div>
+          <div class="desc">Parental consent is launch-blocking</div>
+        </div>
+        <div class="card p0">
+          <div class="name">Coach profile <span class="mini m-p0">P0 basic</span></div>
           <div class="desc">Experience, philosophy, goals</div>
         </div>
-        <div class="card beta">
-          <div class="name">Teams &amp; seasons <span class="mini m-beta">Beta</span></div>
-          <div class="desc">Current team; start a new season</div>
+        <div class="card p1">
+          <div class="name">Teams &amp; seasons <span class="mini m-p1">P1</span></div>
+          <div class="desc">Switch / start new season (model is P0)</div>
         </div>
-        <div class="card later">
-          <div class="name">Compliance tracker <span class="mini m-later">Later</span></div>
+        <div class="card p1">
+          <div class="name">Integrations / connectors <span class="mini m-p1">P1</span></div>
+          <div class="desc">Settings hub; import on-ramps are P0</div>
+        </div>
+        <div class="card p1">
+          <div class="name">Compliance tracker <span class="mini m-p1">P1</span></div>
           <div class="desc">Checks &amp; forms, status per person</div>
-        </div>
-        <div class="card later">
-          <div class="name">Integrations / connectors <span class="mini m-later">Later</span></div>
-          <div class="desc">Google, GameChanger, weather</div>
-        </div>
-        <div class="card beta">
-          <div class="name">Account (privacy, notifications) <span class="mini m-beta">Beta</span></div>
         </div>
       </div>
 
+    </div>
+
+    <div class="foundation">
+      <strong>P0 also includes non-screen foundation:</strong> real database (Supabase), sign-in + per-coach data isolation (RLS), hosting, privacy policy + parental consent, light crash monitoring + core analytics, the connector pattern, and native iOS delivery (Expo + TestFlight).
     </div>
   </section>
 
@@ -286,7 +299,7 @@
     <h2>Core flows</h2>
     <div class="flows">
       <div class="flow">
-        <div class="flabel">First run <span class="badge b-beta">Beta</span></div>
+        <div class="flabel">First run <span class="badge b-p0">P0</span></div>
         <div class="chain">
           <span class="step">Sign in</span><span class="arrow">→</span>
           <span class="step">Onboarding Stage 1</span><span class="arrow">→</span>
@@ -295,16 +308,24 @@
         </div>
       </div>
       <div class="flow">
-        <div class="flabel">The core loop <span class="badge b-poc">POC — the one we're proving</span></div>
+        <div class="flabel">The integrator loop <span class="badge b-p0">P0 — the one we're proving</span></div>
         <div class="chain">
-          <span class="step">This Week / Practice</span><span class="arrow">→</span>
+          <span class="step">Import roster (CSV / Sheet)</span><span class="arrow">→</span>
+          <span class="step">Team hub = single source of truth</span><span class="arrow">→</span>
+          <span class="step">This Week shows the week</span><span class="arrow">→</span>
+          <span class="step">Notify parents in one tap</span>
+        </div>
+      </div>
+      <div class="flow">
+        <div class="flabel">The coaching-intelligence loop <span class="badge b-p1">P1 — differentiator</span></div>
+        <div class="chain">
           <span class="step">Generate a plan</span><span class="arrow">→</span>
           <span class="step">Plan detail (blocks + drills)</span><span class="arrow">→</span>
           <span class="step">Run a great practice</span>
         </div>
       </div>
       <div class="flow">
-        <div class="flabel">The debrief loop <span class="badge b-poc">POC fast-follow — the differentiator</span></div>
+        <div class="flabel">The debrief loop <span class="badge b-p1">P1</span></div>
         <div class="chain">
           <span class="step">After an event</span><span class="arrow">→</span>
           <span class="step">"How did it go?" (type a few sentences)</span><span class="arrow">→</span>
@@ -312,32 +333,15 @@
           <span class="step">Next plan gets smarter</span>
         </div>
       </div>
-      <div class="flow">
-        <div class="flabel">Build the roster <span class="badge b-poc">POC</span></div>
-        <div class="chain">
-          <span class="step">Team</span><span class="arrow">→</span>
-          <span class="step">Import CSV / Add player</span><span class="arrow">→</span>
-          <span class="step">Roster populated</span><span class="arrow">→</span>
-          <span class="step">Players feed AI + messaging</span>
-        </div>
-      </div>
-      <div class="flow">
-        <div class="flabel">React to weather <span class="badge b-later">Later</span></div>
-        <div class="chain">
-          <span class="step">Today alert: rain</span><span class="arrow">→</span>
-          <span class="step">Compose cancellation</span><span class="arrow">→</span>
-          <span class="step">Send to parents</span>
-        </div>
-      </div>
     </div>
   </section>
 
-  <div class="poc-callout">
-    <strong>What the proof-of-concept builds (Gate 2):</strong> only the green path. Onboarding (done) → Team roster → Practice plan generation with a real AI plan referencing real drills, plus a thin This Week landing. The text-first debrief is the immediate fast-follow. Everything amber or grey is deliberately out until the core loop proves it feels magic.
+  <div class="p0-callout">
+    <strong>What the P0 beta ships:</strong> sign-in → onboarding → a team hub that's the single source of truth → dead-easy roster import (multiple on-ramps) → This Week with the schedule → email-to-parents and the cancellation flow. The integrator, made real. The AI practice plan, drill library, and debrief are P1, they ride on top of the data once it's consolidated.
   </div>
 
   <footer>
-    Resolved: opens to This Week · five tabs, no Games tab (games = events + pulled results) · coaching tab is Practice · season-scoped teams now, switch/new-season UX later · compliance stays under More. See <code>docs/app_structure.md</code> for the written version.
+    Constraints: GameChanger has no public roster API (import via its CSV export) · Google import on-ramps run in OAuth testing mode for the closed beta, full verification before public launch · email-to-parents needs a verified domain, so positioning/naming is now on the critical path. Written punchlist: <code>docs/priorities.md</code> · written map: <code>docs/app_structure.md</code>.
   </footer>
 
 </div>
