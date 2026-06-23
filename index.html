@@ -110,7 +110,7 @@
   <header class="page">
     <div class="eyebrow">Coach App · Information Architecture</div>
     <h1>App Structure</h1>
-    <div class="sub">The navigation map: five tabs, the screens inside each, and the core flows. Color shows when each screen gets built. This is a proposal to react to, not a final spec.</div>
+    <div class="sub">The navigation map: five tabs, the screens inside each, and the core flows. Color shows when each screen gets built. IA decisions are now locked (see the footer).</div>
     <div class="legend">
       <span class="badge b-poc">● POC — proves the concept</span>
       <span class="badge b-beta">● Beta — Gate 3</span>
@@ -125,7 +125,7 @@
         <div class="topbar"><span>Lincoln Little League ▾</span><span class="chev">team</span></div>
         <div class="screen">active screen</div>
         <div class="tabs">
-          <div class="tab active"><span class="ic">🏠</span>Today</div>
+          <div class="tab active"><span class="ic">🗓️</span>This Week</div>
           <div class="tab"><span class="ic">👥</span>Team</div>
           <div class="tab"><span class="ic">📋</span>Practice</div>
           <div class="tab"><span class="ic">💬</span>Messages</div>
@@ -165,21 +165,26 @@
         </div>
       </div>
 
-      <!-- Today -->
+      <!-- This Week -->
       <div class="col">
-        <div class="col-head"><span class="ic">🏠</span> Today</div>
+        <div class="col-head"><span class="ic">🗓️</span> This Week <span class="badge b-poc tag">default</span></div>
         <div class="card poc">
-          <div class="name">Dashboard <span class="mini m-poc">POC light</span></div>
-          <div class="desc">The "pane of glass" landing</div>
+          <div class="name">Week view <span class="mini m-poc">POC light</span></div>
+          <div class="desc">The pane of glass; opens here</div>
           <div class="sub">
-            <div class="s">Next event card <span class="mini m-poc">POC</span></div>
+            <div class="s">Next practice / game + logistics <span class="mini m-poc">POC</span></div>
             <div class="s">Quick actions <span class="mini m-poc">POC</span></div>
+            <div class="s">Debrief: "How did it go?" (text) <span class="mini m-poc">POC*</span></div>
             <div class="s">Weather + field status <span class="mini m-later">Later</span></div>
-            <div class="s">Alerts (compliance, contacts) <span class="mini m-later">Later</span></div>
+            <div class="s">Game result (pulled from GameChanger) <span class="mini m-later">Later</span></div>
           </div>
         </div>
         <div class="card later">
           <div class="name">Event detail / cancellation <span class="mini m-later">Later</span></div>
+        </div>
+        <div class="card poc" style="border-left-style:dashed">
+          <div class="name">* Debrief = POC fast-follow</div>
+          <div class="desc">Text first to validate the loop; voice at the native build</div>
         </div>
       </div>
 
@@ -226,6 +231,10 @@
             <div class="s">Drill detail + YouTube <span class="mini m-poc">POC</span></div>
           </div>
         </div>
+        <div class="card later">
+          <div class="name">Progression / season arc <span class="mini m-later">Later</span></div>
+          <div class="desc">Where the team should be by week 4, 8, end of season</div>
+        </div>
       </div>
 
       <!-- Messages -->
@@ -254,7 +263,8 @@
           <div class="desc">Experience, philosophy, goals</div>
         </div>
         <div class="card beta">
-          <div class="name">Team settings + switch team <span class="mini m-beta">Beta</span></div>
+          <div class="name">Teams &amp; seasons <span class="mini m-beta">Beta</span></div>
+          <div class="desc">Current team; start a new season</div>
         </div>
         <div class="card later">
           <div class="name">Compliance tracker <span class="mini m-later">Later</span></div>
@@ -263,9 +273,6 @@
         <div class="card later">
           <div class="name">Integrations / connectors <span class="mini m-later">Later</span></div>
           <div class="desc">Google, GameChanger, weather</div>
-        </div>
-        <div class="card later">
-          <div class="name">Season arc planning <span class="mini m-later">Later</span></div>
         </div>
         <div class="card beta">
           <div class="name">Account (privacy, notifications) <span class="mini m-beta">Beta</span></div>
@@ -284,16 +291,25 @@
           <span class="step">Sign in</span><span class="arrow">→</span>
           <span class="step">Onboarding Stage 1</span><span class="arrow">→</span>
           <span class="step">Starter plan payoff</span><span class="arrow">→</span>
-          <span class="step">Today</span>
+          <span class="step">This Week</span>
         </div>
       </div>
       <div class="flow">
         <div class="flabel">The core loop <span class="badge b-poc">POC — the one we're proving</span></div>
         <div class="chain">
-          <span class="step">Today / Practice</span><span class="arrow">→</span>
+          <span class="step">This Week / Practice</span><span class="arrow">→</span>
           <span class="step">Generate a plan</span><span class="arrow">→</span>
           <span class="step">Plan detail (blocks + drills)</span><span class="arrow">→</span>
           <span class="step">Run a great practice</span>
+        </div>
+      </div>
+      <div class="flow">
+        <div class="flabel">The debrief loop <span class="badge b-poc">POC fast-follow — the differentiator</span></div>
+        <div class="chain">
+          <span class="step">After an event</span><span class="arrow">→</span>
+          <span class="step">"How did it go?" (type a few sentences)</span><span class="arrow">→</span>
+          <span class="step">Claude summarizes + extracts focus</span><span class="arrow">→</span>
+          <span class="step">Next plan gets smarter</span>
         </div>
       </div>
       <div class="flow">
@@ -317,11 +333,11 @@
   </section>
 
   <div class="poc-callout">
-    <strong>What the proof-of-concept builds (Gate 2):</strong> only the green path. Onboarding (done) → Team roster → Practice plan generation with a real AI plan referencing real drills, plus a thin Today landing. Everything amber or grey is deliberately out until the core loop proves it feels magic.
+    <strong>What the proof-of-concept builds (Gate 2):</strong> only the green path. Onboarding (done) → Team roster → Practice plan generation with a real AI plan referencing real drills, plus a thin This Week landing. The text-first debrief is the immediate fast-follow. Everything amber or grey is deliberately out until the core loop proves it feels magic.
   </div>
 
   <footer>
-    Open decisions (your call): what the app opens to (Today vs Practice) · five tabs or four · name the coaching tab (Practice / Coach / Plan) · multi-team now or later · where compliance lives. See <code>docs/app_structure.md</code> for the written version.
+    Resolved: opens to This Week · five tabs, no Games tab (games = events + pulled results) · coaching tab is Practice · season-scoped teams now, switch/new-season UX later · compliance stays under More. See <code>docs/app_structure.md</code> for the written version.
   </footer>
 
 </div>
